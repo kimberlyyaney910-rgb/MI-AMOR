@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>amor.exe</title>
+
+<style>
+body {
+  background: black;
+  color: #00ffcc;
+  font-family: "Courier New", monospace;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #00ff99;
+}
+
+.terminal {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+button {
+  background: #00ff99;
+  border: none;
+  padding: 10px 20px;
+  color: black;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.galeria img {
+  width: 120px;
+  margin: 5px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.2);
+}
+
+#mensajeFinal {
+  display: none;
+  margin-top: 20px;
+  color: #ff4d6d;
+  font-size: 18px;
+}
+
+#loading {
+  font-size: 18px;
+  color: #00ffcc;
+  margin-bottom: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>> Ejecutando amor.exe 💚</h1>
+
+<p id="loading">Cargando recuerdos... 0%</p>
+
+<div class="terminal" id="contenido" style="display:none;">
+
+<p>
+> Sistema detectó a mi persona especial...  
+> Nombre: Mi amor ❤️  
+> Estado: Perfecto para mí  
+</p>
+
+<p>
+Nunca imaginé encontrar a alguien como tú... tan guapo, con esos ojitos verdes que me encantan y una carita tan linda 💚  
+
+Pero lo que más amo es tu forma de ser…  
+tan amable, divertida y única.  
+
+Cada momento contigo se siente especial:  
+las noches en la camioneta,  
+las películas, los videojuegos 🎮  
+
+Contigo puedo ser yo misma,  
+y eso es algo que no cambiaría por nada.  
+
+Eres una persona increíble,  
+aunque tú digas que no… eres muy inteligente y seguro veras que hice esto todo mal pero lo intenteee merezco un beso 😌  
+
+Gracias por llegar a mi vida  
+y hacerla tan bonita.  
+</p>
+
+<button onclick="mostrarMensaje()">Ejecutar sentimiento.exe 💌</button>
+
+<p id="mensajeFinal">
+>> Resultado:  
+Quiero compartir toda mi vida contigo 🥺💖
+</p>
+
+<h2>⏳ Tiempo juntos</h2>
+<p id="contador"></p>
+
+<h2>📸 Galería</h2>
+<div class="galeria">
+  <img src="foto2.jpg.jpeg">
+  <img src="foto1.jpg.jpeg">
+  <img src="foto3.jpg.jpeg">
+</div>
+
+</div>
+
+<!-- Música -->
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<button onclick="playMusic()">🎶 Presiona 2 veces si no suena</button>
+
+<script>
+// loading falso
+let carga = 0;
+let intervalo = setInterval(() => {
+  carga++;
+  document.getElementById("loading").innerText = "Cargando recuerdos... " + carga + "%";
+  if(carga >= 100){
+    clearInterval(intervalo);
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("contenido").style.display = "block";
+  }
+}, 30);
+
+// mostrar mensaje
+function mostrarMensaje() {
+  document.getElementById("mensajeFinal").style.display = "block";
+}
+
+// música
+function playMusic() {
+  document.getElementById("musica").play();
+}
+
+// contador desde una fecha (CAMBIA ESTA FECHA)
+let inicio = new Date("2025-05-03");
+let hoy = new Date("2026-05-05");
+let dias = Math.floor((hoy - inicio) / (1000*60*60*24));
+document.getElementById("contador").innerText = dias + " días contigo 💚";
+</script>
+
+</body>
+</html>
